@@ -1,0 +1,16 @@
+on:
+  push:
+
+jobs:
+  shell-step:
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: |
+          HELLO=WORLD
+          echo "HELLO=$HELLO" >> $GITHUB_ENV
+          echo "The shell variable HELLO is ${HELLO}"
+
+      - run: |
+          echo "The shell variable HELLO is ${HELLO}"
+          echo "The env variable HELLO is ${{ env.HELLO }}"
